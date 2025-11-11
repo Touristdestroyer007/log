@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000;
+    color: #e7e9ea;
+    min-height: 100vh;
+}
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 70px);
+}
+.composer {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px 20px 10px;
+    flex-shrink: 0;
+}
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+#activityInput {
+    background-color: transparent;
+    border: none;
+    color: #e7e9ea;
+    font-size: 16px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    min-height: 60px;
+    line-height: 1.5;
+}
+#activityInput::placeholder {
+    color: #71767b;
+}
+#saveBtn {
+    background-color: #1d9bf0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+#saveBtn:hover {
+    background-color: #1a8cd8;
+}
+#saveBtn:disabled {
+    background-color: #0f4e78;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.calendar-section {
+    padding: 0 20px 10px;
+    flex-shrink: 0;
+}
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e7e9ea;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.calendar-nav {
+    background: none;
+    border: none;
+    color: #e7e9ea;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.calendar-nav:hover {
+    background-color: #1a1a1a;
+}
+.calendar-month {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e7e9ea;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+.calendar-day-header {
+    text-align: center;
+    font-size: 11px;
+    color: #71767b;
+    font-weight: 600;
+    padding: 4px 0;
+}
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #e7e9ea;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+.calendar-day:hover {
+    background-color: #1a1a1a;
+}
+.calendar-day.selected {
+    background-color: #1d9bf0;
+    color: #fff;
+    font-weight: 600;
+}
+.calendar-day.has-entries::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    background-color: #1d9bf0;
+    border-radius: 50%;
+}
+.calendar-day.selected.has-entries::after {
+    background-color: #fff;
+}
+.calendar-day.empty {
+    color: #3a3a3a;
+    cursor: default;
+}
+.calendar-day.empty:hover {
+    background-color: transparent;
+}
+.entries-section {
+    padding: 0 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.entries-container {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #71767b;
+}
+.empty-state-text {
+    font-size: 14px;
+}
+.activity-item {
+    background-color: #0a0a0a;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.activity-item:last-child {
+    margin-bottom: 0;
+}
+.activity-time {
+    color: #71767b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.activity-text {
+    color: #e7e9ea;
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+.download-btn-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 20px;
+    background: linear-gradient(to top, #000 80%, transparent);
+}
+#downloadBtn {
+    background-color: #1d9bf0;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: block;
+}
+#downloadBtn:hover {
+    background-color: #1a8cd8;
+}
